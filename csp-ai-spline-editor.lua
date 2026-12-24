@@ -12,12 +12,12 @@ local rangeLimit = const(200)
 local settings = ac.storage{rangeInv = 1 / 20, autosnap = false, fixEdges = false, resampleResize = false, resampleGap = 3, snapGap = 0.3, lastSelected = 'fast_lane.ai'}
 local aiFolder = ac.getFolder(ac.FolderID.CurrentTrackLayout)..'/ai'
 local splineFilename ---@type string
-local spline ---@type AISpline
+local spline ---@type AISpline?
 
 local availableSplines = {}
 local function rescanSplines()
   availableSplines = io.scanDir(aiFolder, '*.ai')
-  if not splineFilename then
+  if not splineFilename and #availableSplines > 0 then
     splineFilename = '%s/%s' % {aiFolder, table.contains(availableSplines, settings.lastSelected) and settings.lastSelected or availableSplines[1]}
     spline = AISpline(splineFilename)
   end
@@ -117,6 +117,7 @@ end
 local prevFrom = -1
 
 render.on('main.track.transparent', function ()
+  if not spline then return end
   spline:finalize()
   if #spline.points == 0 then return end
   local ray = not uis.wantCaptureMouse and not positionHelper:anyHighlight() and render.createMouseRay() or nil
@@ -298,6 +299,10 @@ end
 local creatingNewSpline
 
 function script.windowMain()
+  if not spline then
+    ui.text('未找到 AI 走线')
+    return
+  end
   ui.pushFont(ui.Font.Small)
 
   if creatingNewSpline then
