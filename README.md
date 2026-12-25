@@ -6,6 +6,8 @@
 
 ## 安装方式
 
+可通过 OpenShelf 游戏内伴侣一键热装（[商店详情页](https://openshelf.acmods.cn/apps/csp-ai-spline-editor)）。如需使用 ZIP 安装，请按以下步骤操作。
+
 1. 从 [Releases](https://github.com/AssettoCN/app-csp-ai-spline-editor/releases/tag/v0.3.0-cn.1) 下载 `app-csp-ai-spline-editor-v0.3.0-cn.1.zip`。请使用发布附件中的安装包。
 2. 把 ZIP 拖入 Content Manager 确认安装，或将包内的 `apps/` 解压到游戏根目录。安装后，`assettocorsa/apps/lua/csp-ai-spline-editor/` 下应直接包含 `manifest.ini`、`csp-ai-spline-editor.lua`、`icon.png` 和 `LICENSE`，其余文件保持原有相对路径。
 3. 进入赛道，在右侧应用栏中打开「AI 走线编辑器」。独立目录 `csp-ai-spline-editor` 可避免覆盖 CSP 自带的 `AISplineEditor`。使用 OpenShelf 伴侣时请安装 CSP 0.3.x（基线 0.3.1 build 4302+）。
